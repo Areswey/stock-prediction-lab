@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>八字分析</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="input-band">
+        <div>
+          <h1>八字分析</h1>
+          <p><a href="./market.html">行情预测</a></p>
+          <p>本命八字、大运、流年、流月、流日、流时同屏排盘，输出通俗、简洁的命理结论。</p>
+        </div>
+        <form id="bazi-form" class="form-grid">
+          <label>出生日期<input name="birthDate" type="date" value="1983-09-18" required /></label>
+          <label>出生时间<input name="birthTime" type="time" value="16:00" required /></label>
+          <label>性别
+            <select name="gender">
+              <option value="male">男</option>
+              <option value="female">女</option>
+            </select>
+          </label>
+          <label>出生地<input name="birthPlace" value="杭州" /></label>
+          <label>出生时间地区<select name="birthTimeZone"></select></label>
+          <label>记录时间口径<select name="birthTimeBasis"><option value="civil">当地钟表时间（自动还原历史夏令时）</option><option value="standard">已还原标准时间（不再扣夏令时）</option></select></label>
+          <label>出生地经度<input name="birthLongitude" type="number" min="-180" max="180" step="0.0001" placeholder="东经为正，西经为负；已知城市可留空" /></label>
+          <label class="toggle"><input name="trueSolar" type="checkbox" /> 使用真太阳时</label>
+          <button type="submit">生成分析</button>
+        </form>
+        <p id="form-error" role="alert"></p>
+      </section>
+
+      <section class="panel-band">
+        <div id="bazi-panel" class="bazi-scroll"></div>
+        <div class="timeline-band">
+          <p>小运表示出生至首次交大运前的区间；不新增传统小运干支。周岁按生日计算。</p>
+          <form id="analysis-time-form" class="case-save-row">
+            <label>查看日期（出生地区标准时间）<input name="targetDate" type="date" required /></label>
+            <label>查看时刻<input name="targetTime" type="time" required /></label>
+            <button type="submit">查看此时刻</button>
+          </form>
+          <div id="transit-timeline"></div>
+          <div id="transit-info" class="info-grid"></div>
+        </div>
+      </section>
+
+      <section class="analysis-band">
+        <h2>命理论断</h2>
+        <div id="analysis"></div>
+      </section>
+
+      <section class="case-band">
+        <h2>目标八字存储</h2>
+        <div class="case-save-row">
+          <input id="target-name" type="text" placeholder="输入目标名称" />
+          <button id="save-target" type="button">存储当前八字</button>
+        </div>
+        <div id="saved-targets" class="saved-targets"></div>
+      </section>
+
+      <section class="case-band">
+        <h2>公开案例学习库</h2>
+        <textarea id="public-cases-input" class="case-import" placeholder="粘贴公开案例 JSON，可参考 data/public-cases.sample.json"></textarea>
+        <button id="import-public-cases" type="button">导入公开案例</button>
+        <div id="public-cases" class="public-cases"></div>
+      </section>
+
+    </main>
+    <script type="module">
+      import(`./src/app.js?v=${Date.now()}`);
+    </script>
+    <script>
+      let projectPage;
+      addEventListener("pageshow", () => {
+        if (location.protocol === "http:") projectPage = new EventSource("/api/project/open-page");
+      });
+      addEventListener("pagehide", () => projectPage?.close());
+    </script>
+  </body>
+</html>

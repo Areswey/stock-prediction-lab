@@ -1,0 +1,167 @@
+{
+  "source": "https://raw.githubusercontent.com/6tail/lunar-javascript/4c45a59f79b856125516f31aefa8295035c16afd/lunar.js",
+  "source_sha256": "9750324bfe1aa63c146f8c72b1143df924466c11c8a5277d7d9225c541a18aaa",
+  "birth_clock": "UTC+08 standard time, no DST; sect=2 minute-based start age",
+  "samples": [
+    {
+      "date": "1983-09-18",
+      "time": "16:00",
+      "gender": 1,
+      "pillars": [
+        "癸亥",
+        "辛酉",
+        "己酉",
+        "壬申"
+      ],
+      "forward": false,
+      "startAge": [
+        3,
+        4,
+        13,
+        8
+      ],
+      "start": "1987-02-01 00:00:00",
+      "firstLuck": "庚申"
+    },
+    {
+      "date": "1990-06-15",
+      "time": "08:30",
+      "gender": 1,
+      "pillars": [
+        "庚午",
+        "壬午",
+        "辛亥",
+        "壬辰"
+      ],
+      "forward": true,
+      "startAge": [
+        7,
+        5,
+        12,
+        12
+      ],
+      "start": "1997-11-27 20:30:00",
+      "firstLuck": "癸未"
+    },
+    {
+      "date": "1990-06-15",
+      "time": "08:30",
+      "gender": 0,
+      "pillars": [
+        "庚午",
+        "壬午",
+        "辛亥",
+        "壬辰"
+      ],
+      "forward": false,
+      "startAge": [
+        3,
+        0,
+        8,
+        16
+      ],
+      "start": "1993-06-24 00:30:00",
+      "firstLuck": "辛巳"
+    },
+    {
+      "date": "2009-01-03",
+      "time": "18:15",
+      "gender": 0,
+      "pillars": [
+        "戊子",
+        "甲子",
+        "戊申",
+        "辛酉"
+      ],
+      "forward": false,
+      "startAge": [
+        9,
+        2,
+        21,
+        2
+      ],
+      "start": "2018-03-24 20:15:00",
+      "firstLuck": "癸亥"
+    },
+    {
+      "date": "2000-01-01",
+      "time": "12:00",
+      "gender": 1,
+      "pillars": [
+        "己卯",
+        "丙子",
+        "戊午",
+        "戊午"
+      ],
+      "forward": false,
+      "startAge": [
+        8,
+        2,
+        11,
+        2
+      ],
+      "start": "2008-03-12 14:00:00",
+      "firstLuck": "乙亥"
+    },
+    {
+      "date": "2026-02-04",
+      "time": "04:00",
+      "gender": 1,
+      "pillars": [
+        "乙巳",
+        "己丑",
+        "己酉",
+        "丙寅"
+      ],
+      "forward": false,
+      "startAge": [
+        9,
+        9,
+        28,
+        2
+      ],
+      "start": "2035-12-02 06:00:00",
+      "firstLuck": "戊子"
+    },
+    {
+      "date": "2000-02-29",
+      "time": "12:00",
+      "gender": 1,
+      "pillars": [
+        "庚辰",
+        "戊寅",
+        "丁巳",
+        "丙午"
+      ],
+      "forward": true,
+      "startAge": [
+        1,
+        8,
+        13,
+        12
+      ],
+      "start": "2001-11-11 00:00:00",
+      "firstLuck": "己卯"
+    },
+    {
+      "date": "2000-02-29",
+      "time": "12:00",
+      "gender": 0,
+      "pillars": [
+        "庚辰",
+        "戊寅",
+        "丁巳",
+        "丙午"
+      ],
+      "forward": false,
+      "startAge": [
+        8,
+        2,
+        16,
+        16
+      ],
+      "start": "2008-05-16 04:00:00",
+      "firstLuck": "丁丑"
+    }
+  ]
+}

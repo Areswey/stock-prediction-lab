@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>行情预测</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <style>
+      html{overflow-anchor:none;scroll-behavior:auto;scrollbar-gutter:stable}
+      .market{--market-scale:1;font-size:calc(16px * var(--market-scale))}
+      .shell.market{width:100%;padding:calc(20px * var(--market-scale))}
+      .market .input-band,.market .panel-band,.market .analysis-band,.market .case-band{margin-bottom:calc(18px * var(--market-scale));border-width:calc(1px * var(--market-scale));border-radius:calc(8px * var(--market-scale))}
+      .market .input-band,.market .panel-band,.market .analysis-band,.market .case-band{padding:calc(20px * var(--market-scale))}
+      .market h1{font-size:calc(30px * var(--market-scale));margin-bottom:calc(8px * var(--market-scale))}.market h2{font-size:calc(19px * var(--market-scale));margin-bottom:calc(14px * var(--market-scale))}.market h3{font-size:calc(15px * var(--market-scale));margin-top:calc(14px * var(--market-scale))}
+      .market label{gap:calc(6px * var(--market-scale));font-size:calc(13px * var(--market-scale))}.market input,.market select,.market button{min-width:0;min-height:calc(40px * var(--market-scale));border-width:calc(1px * var(--market-scale));border-radius:calc(6px * var(--market-scale));padding:calc(8px * var(--market-scale)) calc(10px * var(--market-scale))}
+      .market ul{padding-left:calc(40px * var(--market-scale))}.market li,.market p{overflow-wrap:anywhere}.market li{margin:calc(6px * var(--market-scale)) 0;line-height:1.55;font-size:calc(14px * var(--market-scale))}
+      .market .form-grid{grid-template-columns:repeat(auto-fit,minmax(calc(160px * var(--market-scale)),1fr));gap:calc(12px * var(--market-scale))}
+      .market #market-birth-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(12px * var(--market-scale))}
+      .market #market-birth-inputs label[hidden]{display:none}
+      .market .learning-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(145px * var(--market-scale)),1fr));gap:calc(12px * var(--market-scale))}
+      .market .learning-sources{grid-column:span 2;min-width:0}
+      .market .learning-sources div{max-height:9rem;overflow:auto}
+      .market .learning-sources label{display:flex;align-items:center}
+      .market .learning-sources input[type="checkbox"]{width:auto;min-height:0;padding:0;margin-inline-end:.4em}
+      .market #market-model-scope-label[hidden],.market [data-learning-mode][hidden],.market [data-learning-dedicated][hidden],.market [data-learning-common][hidden]{display:none}
+      .market .learning-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12px * var(--market-scale));margin-top:calc(12px * var(--market-scale))}
+      .market .learning-toolbar{display:flex;flex-wrap:wrap;gap:calc(12px * var(--market-scale));margin-bottom:calc(14px * var(--market-scale))}.market .learning-toolbar button{width:auto}
+      .market .learning-task + .learning-task{border-top:calc(1px * var(--market-scale)) solid #ded4c5;margin-top:calc(18px * var(--market-scale));padding-top:calc(18px * var(--market-scale))}
+      .market .toolbar,.market .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(220px * var(--market-scale)),1fr));gap:calc(14px * var(--market-scale))}.market .sides article{min-width:0}
+      .market .table-wrap{overflow:auto;max-width:100%}
+      .market .learning-tasks table,.market #market-accuracy table{border-collapse:collapse;width:100%;white-space:nowrap}
+      .market .learning-tasks td,.market .learning-tasks th{padding:calc(8px * var(--market-scale));border-bottom:calc(1px * var(--market-scale)) solid #ded4c5;text-align:left}
+      .market #market-accuracy td,.market #market-accuracy th{padding:calc(9px * var(--market-scale));border-bottom:calc(1px * var(--market-scale)) solid #ded4c5;text-align:left}
+      .market #market-accuracy .accuracy-rows{max-height:calc(360px * var(--market-scale));overflow:auto}
+      .market details{margin:calc(10px * var(--market-scale)) 0}.market #market-prediction{margin:0}.market #market-prediction summary{cursor:pointer}.market #market-prediction-title{display:inline;margin:0}
+      .market .muted{color:#665e55}.market .up{color:#25704e}.market .down{color:#a23e34}
+      .market fieldset{min-width:0;border:calc(1px * var(--market-scale)) solid #ded4c5;border-radius:calc(6px * var(--market-scale));margin:calc(12px * var(--market-scale)) 0;padding:calc(14px * var(--market-scale))}
+      .market .notice{min-height:calc(24px * var(--market-scale))}.market button:disabled{opacity:.55}
+      .market .birth-strip{gap:calc(22px * var(--market-scale));padding:calc(18px * var(--market-scale)) calc(28px * var(--market-scale))}.market .birth-strip p{margin:calc(4px * var(--market-scale)) 0;font-size:calc(22px * var(--market-scale))}
+      .market .gender-badge{width:calc(64px * var(--market-scale));height:calc(64px * var(--market-scale));font-size:calc(26px * var(--market-scale))}
+      .market .bazi-table{min-width:0;width:100%;table-layout:fixed}
+      .market .bazi-table th,.market .bazi-table td{padding:calc(14px * var(--market-scale)) calc(10px * var(--market-scale));border-bottom-width:calc(1px * var(--market-scale));font-size:calc(18px * var(--market-scale))}
+      .market .bazi-table thead th{font-size:calc(20px * var(--market-scale))}.market .bazi-table tbody th{width:calc(82px * var(--market-scale))}
+      .market .stem-char,.market .branch-char{width:calc(58px * var(--market-scale));height:calc(58px * var(--market-scale));margin:calc(2px * var(--market-scale)) auto;border-radius:calc(18px * var(--market-scale));font-size:calc(38px * var(--market-scale))}.market .branch-char{margin-top:0}
+      .market .timeline-band{padding-bottom:calc(20px * var(--market-scale));border-top-width:calc(1px * var(--market-scale))}.market .timeline-section{border-bottom-width:calc(1px * var(--market-scale))}
+      .market .timeline-title{padding:calc(14px * var(--market-scale)) calc(26px * var(--market-scale));font-size:calc(24px * var(--market-scale))}
+      .market .timeline-scroll{grid-auto-columns:minmax(calc(88px * var(--market-scale)),1fr)}.market .timeline-scroll.day{grid-auto-columns:minmax(calc(76px * var(--market-scale)),1fr)}
+      .market .timeline-scroll.luck,.market .timeline-scroll.year{grid-template-columns:repeat(auto-fit,minmax(calc(92px * var(--market-scale)),1fr))}
+      .market .timeline-item{min-height:calc(154px * var(--market-scale));padding:calc(12px * var(--market-scale)) calc(8px * var(--market-scale));border-radius:0;border-right-width:calc(1px * var(--market-scale))}
+      .market .timeline-age,.market .timeline-year,.market .timeline-scroll.luck .timeline-age,.market .timeline-scroll.year .timeline-age{font-size:calc(17px * var(--market-scale))}
+      .market .timeline-year{margin-bottom:calc(10px * var(--market-scale))}.market .timeline-scroll.year .timeline-year{font-size:calc(14px * var(--market-scale))}
+      .market .timeline-pillar{width:calc(66px * var(--market-scale));min-height:calc(74px * var(--market-scale));margin:0 auto calc(8px * var(--market-scale));padding:calc(7px * var(--market-scale)) calc(2px * var(--market-scale));font-size:calc(26px * var(--market-scale))}.market .timeline-item.active .timeline-pillar{border-radius:calc(14px * var(--market-scale))}
+      .market .timeline-pillar small{margin-left:calc(2px * var(--market-scale));font-size:calc(12px * var(--market-scale))}.market .timeline-extra{font-size:calc(13px * var(--market-scale))}
+      .market .timeline-direction{height:calc(36px * var(--market-scale));margin-top:calc(8px * var(--market-scale));font-size:calc(13px * var(--market-scale));font-weight:800;line-height:calc(36px * var(--market-scale));white-space:nowrap}
+      .market .timeline-direction .up,.market .timeline-direction .down{font-size:calc(26px * var(--market-scale))}.market .timeline-direction .big{font-size:calc(36px * var(--market-scale))}
+      .market .metric-row{gap:calc(8px * var(--market-scale))}.market .metric-row span{padding:calc(6px * var(--market-scale)) calc(10px * var(--market-scale));border-radius:calc(6px * var(--market-scale));font-size:calc(13px * var(--market-scale))}
+      #market-chart{position:relative;background:#141416;color:#d9d9dc;padding:calc(12px * var(--market-scale));border-radius:calc(6px * var(--market-scale))}
+      #market-chart-canvas{height:calc(584.5px * var(--market-scale))}#market-chart-info p{margin:calc(4px * var(--market-scale)) 0;font-size:calc(13px * var(--market-scale))}#market-chart .muted{color:#d9d9dc}
+      #market-segments{display:flex;flex-wrap:wrap;gap:calc(8px * var(--market-scale));margin-bottom:calc(12px * var(--market-scale))}#market-segments [aria-pressed="true"]{outline:calc(2px * var(--market-scale)) solid #8a5a20}
+    </style>
+  </head>
+  <body>
+    <main class="shell market">
+      <section class="input-band" aria-labelledby="market-data-title">
+        <h2 id="market-data-title">行情数据下载</h2>
+        <form id="market-data-search" class="form-grid">
+          <label>资产类别<select id="market-data-category"><option value="crypto">数字货币</option><option value="us">美股</option><option value="cn">A股</option></select></label>
+          <label>资产名称<input id="market-data-name" type="search" maxlength="100" placeholder="Ethereum／ETH" required /></label>
+          <button type="submit">检索</button>
+        </form>
+        <div class="form-grid">
+          <label>匹配行情<select id="market-data-instrument"><option value="">请选择一条行情</option></select></label>
+          <label>下载开始日期<input id="market-data-from" type="date" min="1600-01-01" value="2021-01-01" /></label>
+          <label>下载结束日期<input id="market-data-to" type="date" min="1600-01-01" /></label>
+          <button id="market-update" type="button" disabled>下载日K数据</button>
+        </div>
+        <p class="muted">含起止日期，按资产所在市场日期下载已结束日K。<span id="market-data-source"></span></p>
+        <p id="market-data-notice" class="notice" role="status"></p>
+        <details id="market-data-config" hidden>
+          <summary>免费数据密钥设置 · <span id="market-data-configured">未配置</span></summary>
+          <form id="market-data-keys" class="form-grid" autocomplete="off">
+            <label>Key ID<input name="alpacaKeyId" type="password" maxlength="200" required /></label>
+            <label>Secret<input name="alpacaSecret" type="password" maxlength="200" required /></label>
+            <button type="submit">保存密钥</button>
+          </form>
+          <p><a href="https://alpaca.markets/learn/register-on-alpaca" target="_blank" rel="noopener noreferrer">Alpaca 免费模拟账户注册与密钥指引</a></p>
+        </details>
+      </section>
+      <section class="input-band">
+        <a href="./index.html">返回八字分析</a>
+        <h1>行情预测</h1>
+        <div class="form-grid">
+          <label>资产<select id="market-asset"></select></label>
+          <label>出生组合<select id="market-variant"></select></label>
+          <label>K线周期<select id="market-period"><option value="1d">日K</option><option value="1M">八字月K</option><option value="1Y">八字年K</option></select></label>
+          <label id="market-model-scope-label" hidden>使用模型<select id="market-model-scope"><option value="dedicated">专有模型</option><option value="common">共用模型 · 研究</option></select></label>
+          <label>起始日K日期<input id="market-from" type="date" min="2021-01-01" value="2021-01-01" /></label>
+          <label>结束日K日期<input id="market-to" type="date" /></label>
+          <button id="market-refresh" type="button">查看结果</button>
+          <button id="market-download" type="button" disabled>保存CSV到项目</button>
+        </div>
+        <p id="market-notice" class="notice" role="status"></p>
+      </section>
+      <section class="case-band">
+        <h2>机器学习</h2>
+        <div class="learning-toolbar">
+          <button id="market-learning-add" type="button" disabled>增加任务</button>
+          <button id="market-learning-delete-all" type="button" disabled>删除全部任务</button>
+          <button id="market-learning-cleanup" type="button" disabled>删除冗余</button>
+        </div>
+        <div id="market-learning-cards"></div>
+        <template id="market-learning-template">
+          <article class="learning-task">
+            <h3 data-learning-title></h3>
+            <div class="learning-settings form-grid">
+              <label data-learning-mode hidden>学习模型<select data-learning-field="scope"><option value="dedicated">专有模型</option><option value="common">共用模型 · 研究</option></select></label>
+              <label data-learning-dedicated>学习品种<select data-learning-field="asset"></select></label>
+              <label data-learning-dedicated>学习组合<select data-learning-field="variant"></select></label>
+              <fieldset class="learning-sources" data-learning-common hidden>
+                <legend>学习品种与组合</legend>
+                <small>至少选择两个独立品种，每个品种只选一个出生组合。</small>
+                <div data-learning-choices></div>
+              </fieldset>
+              <label>学习周期<select data-learning-field="period"><option value="1d">按日学习</option><option value="1M">按八字月学习</option><option value="1Y">按八字年学习</option></select></label>
+              <label>学习起始日期<input data-learning-field="from" type="date" value="2021-01-01" /></label>
+              <label>学习结束日期<input data-learning-field="to" type="date" /></label>
+              <label>学习轮数<input data-learning-field="rounds" type="number" min="1" step="1" value="1" /></label>
+            </div>
+            <div class="learning-controls">
+              <button data-learning-action="start" type="button" disabled>开始学习</button>
+              <button data-learning-action="delete" type="button">删除此任务</button>
+              <button data-learning-action="toggle" type="button" aria-expanded="true">收起轮次</button>
+            </div>
+            <p data-learning-time class="muted"></p>
+            <p data-learning-notice role="status"></p>
+            <div data-learning-tasks class="learning-tasks table-wrap"></div>
+          </article>
+        </template>
+      </section>
+      <section class="panel-band"><div id="market-segments"></div><div id="market-bazi-panel" class="bazi-scroll"></div><div class="timeline-band"><div id="market-timeline"></div></div></section>
+      <section class="analysis-band"><details id="market-prediction" open><summary><h2 id="market-prediction-title">预测结果：请选择日期</h2></summary><div id="market-result"></div></details></section>
+      <section class="panel-band"><div id="market-chart"><div id="market-status" class="muted"></div><div id="market-chart-info"></div><div id="market-chart-canvas"></div><p id="market-chart-status" role="status"></p></div></section>
+      <section class="analysis-band">
+        <h2>预测准确率</h2>
+        <div class="form-grid">
+          <label>选择模型<select id="market-accuracy-model"><option value="">请选择可用模型</option></select></label>
+          <label>预测品种<select id="market-accuracy-asset"><option value="">请选择预测品种</option></select></label>
+          <label>核对单位<select id="market-accuracy-period"><option value="1d">日K</option><option value="1M">八字月K</option><option value="1Y">八字年K</option></select></label>
+          <label>核对开始日期<input id="market-accuracy-from" type="date" /></label>
+          <label>核对结束日期<input id="market-accuracy-to" type="date" /></label>
+          <button id="market-accuracy-button" type="button" disabled>开始准确率核对</button>
+        </div>
+        <p id="market-accuracy-status" role="status">请选择范围，点击开始核对。</p>
+        <div id="market-accuracy" class="table-wrap"></div>
+      </section>
+      <section class="case-band">
+        <h2>资产与出生资料</h2>
+        <p>为已下载的K线建立资产标签；多个资产共用同一份行情，出生资料分别保存。</p>
+        <form id="market-asset-form">
+          <div class="form-grid">
+            <label>选择K线数据<select name="dataAssetId" required></select></label>
+            <label>资产名称<select name="assetChoice"><option value="">新建</option></select></label>
+            <label>名称<input name="name" maxlength="100" required /></label>
+            <label>类型<select name="type"><option value="stock">股票</option><option value="crypto">数字货币</option></select></label>
+            <label>性别<select name="gender"><option value="male">男性</option><option value="female">女性</option></select></label>
+          </div>
+          <div id="market-birth-inputs"></div>
+          <p class="muted">出生时间填写当地钟表时间。出生地经度东经为正、西经为负，按经度换算真太阳时；经度留空按时区估算。自定义 UTC 可输入 +2 或 +5:30，夏令时另填标准偏移。</p>
+          <div class="form-grid">
+            <button id="market-asset-save" type="submit">保存资产与出生资料</button>
+            <button id="market-asset-delete" type="button" disabled>删除资产</button>
+          </div>
+          <p id="market-asset-notice" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <script src="./assets/lightweight-charts.standalone.production.js"></script>
+    <script type="module" src="./src/market.js"></script>
+    <script>
+      let projectPage;
+      addEventListener("pageshow", () => {
+        if (location.protocol === "http:") projectPage = new EventSource("/api/project/open-page");
+      });
+      addEventListener("pagehide", () => projectPage?.close());
+    </script>
+  </body>
+</html>
